@@ -1,7 +1,7 @@
 {
   "version": "6",
   "dialect": "sqlite",
-  "id": "7f51069d-bf05-48b6-badf-e05b21668ddd",
+  "id": "849b0bee-f228-4104-93e0-fd6690392e93",
   "prevId": "00000000-0000-0000-0000-000000000000",
   "tables": {
     "bills": {
@@ -9,14 +9,14 @@
       "columns": {
         "id": {
           "name": "id",
-          "type": "text",
+          "type": "integer",
           "primaryKey": true,
           "notNull": true,
-          "autoincrement": false
+          "autoincrement": true
         },
         "client_id": {
           "name": "client_id",
-          "type": "text",
+          "type": "integer",
           "primaryKey": false,
           "notNull": true,
           "autoincrement": false
@@ -69,20 +69,20 @@
       "columns": {
         "id": {
           "name": "id",
-          "type": "text",
+          "type": "integer",
           "primaryKey": true,
           "notNull": true,
-          "autoincrement": false
+          "autoincrement": true
         },
         "user_id": {
           "name": "user_id",
-          "type": "text",
+          "type": "integer",
           "primaryKey": false,
           "notNull": true,
           "autoincrement": false
         },
-        "name": {
-          "name": "name",
+        "clientname": {
+          "name": "clientname",
           "type": "text",
           "primaryKey": false,
           "notNull": true,
@@ -98,11 +98,11 @@
         }
       },
       "indexes": {
-        "clients_user_id_name_unique": {
-          "name": "clients_user_id_name_unique",
+        "clients_user_id_clientname_unique": {
+          "name": "clients_user_id_clientname_unique",
           "columns": [
             "user_id",
-            "name"
+            "clientname"
           ],
           "isUnique": true
         }
@@ -131,13 +131,13 @@
       "columns": {
         "id": {
           "name": "id",
-          "type": "text",
+          "type": "integer",
           "primaryKey": true,
           "notNull": true,
-          "autoincrement": false
+          "autoincrement": true
         },
-        "name": {
-          "name": "name",
+        "username": {
+          "name": "username",
           "type": "text",
           "primaryKey": false,
           "notNull": true,

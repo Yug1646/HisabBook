@@ -3,8 +3,8 @@ import { sql } from "drizzle-orm";
 
 //? USERS
 export const users = sqliteTable("users", {
-  id: text("id").primaryKey(),
-  name: text("name").notNull(),
+  id: integer("id").primaryKey({ autoIncrement: true }),
+  username: text("username").notNull(),
   email: text("email").notNull().unique(),
   passwordHash: text("password_hash").notNull(),
 
@@ -23,22 +23,22 @@ export const users = sqliteTable("users", {
 export const clients = sqliteTable(
   "clients",
   {
-    id: text("id").primaryKey(),
-    userId: text("user_id")
+    id: integer("id").primaryKey({ autoIncrement: true }),
+    userId: integer("user_id")
       .notNull()
       .references(() => users.id, { onDelete: "cascade" }),
-    name: text("name").notNull(),
+    clientname: text("clientname").notNull(),
     createdAt: text("created_at")
       .notNull()
       .default(sql`(CURRENT_TIMESTAMP)`),
   },
-  (table) => [unique().on(table.userId, table.name)],
+  (table) => [unique().on(table.userId, table.clientname)],
 );
 
 //? BILLS
 export const bills = sqliteTable("bills", {
-  id: text("id").primaryKey(),
-  clientId: text("client_id")
+  id: integer("id").primaryKey({ autoIncrement: true }),
+  clientId: integer("client_id")
     .notNull()
     .references(() => clients.id, { onDelete: "cascade" }),
 
