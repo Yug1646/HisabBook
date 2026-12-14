@@ -12,8 +12,8 @@
   - User type declared globally in `src/types/express.d.ts`
   - Throws `AppError(401)` — clean JSON only after error middleware lands
   - TODO cleanup: import `JWT_SECRET` from `config/env.ts` instead of reading `process.env` directly
-- [ ] **Wire `authMiddleware` into `clients.routes.ts`** → `router.use(authMiddleware)` — REQUIRED before first route
-- [ ] **Wire `authMiddleware` into `bills.routes.ts`** → `router.use(authMiddleware)` — REQUIRED before first route
+- [x] **Wire `authMiddleware` into `clients.routes.ts`** → `router.use(authMiddleware)` — REQUIRED before first route
+- [x] **Wire `authMiddleware` into `bills.routes.ts`** → `router.use(authMiddleware)` — REQUIRED before first route
 - [ ] Error middleware in `app.ts` — ZodError → 400, AppError → its statusCode, unknown → 500
   - (deferred — until then, thrown errors show as HTML 500s)
 

@@ -7,7 +7,7 @@ import clientRoutes from "./modules/clients/clients.routes.js";
 const router = Router();
 
 router.use("/api/auth", authLimiter, authRoutes);
-router.use("/api/bill", billRoutes);
-router.use("/api/client", clientRoutes);
+router.use("/api/client", authLimiter, clientRoutes);
+router.use("/api/bill", authLimiter, billRoutes);
 
 export default router;
