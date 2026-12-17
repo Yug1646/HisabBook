@@ -47,6 +47,9 @@ export const bills = sqliteTable("bills", {
 
   //* Format: YYYY-MM-DD
   billDate: text("bill_date").notNull(),
+
+  //* Optional note shown on the ledger (e.g. "Shop supplies")
+  note: text("note"),
   createdAt: text("created_at")
     .notNull()
     .default(sql`(CURRENT_TIMESTAMP)`),

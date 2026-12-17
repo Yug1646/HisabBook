@@ -1,6 +1,6 @@
-import { and, eq } from "drizzle-orm";
+import { and, desc, eq } from "drizzle-orm";
 import { db } from "../../db";
-import { clients } from "../../db/schema";
+import { bills, clients } from "../../db/schema";
 import { AppError } from "../../utils/AppError";
 import { toClientProfileResponse } from "./clients.dto";
 
@@ -9,7 +9,7 @@ export const getClients = async (userId: number) => {
   return await db.select().from(clients).where(eq(clients.userId, userId));
 };
 
-//? GET Client by ID
+//? GET Client by ID — client + its bills (the ledger page data)
 export const getClientById = async (userId: number, clientId: number) => {
   const [client] = await db
     .select()
@@ -17,7 +17,17 @@ export const getClientById = async (userId: number, clientId: number) => {
     .where(and(eq(clients.id, clientId), eq(clients.userId, userId)));
 
   if (!client) throw new AppError(404, "Client not found");
-  return toClientProfileResponse(client);
+
+  const clientBills = await db
+    .select()
+    .from(bills)
+    .where(eq(bills.clientId, clientId))
+    .orderBy(desc(bills.billDate)); //? newest entry first — how a ledger is read
+
+  return {
+    ...toClientProfileResponse(client),
+    bills: clientBills,
+  };
 };
 
 //? CREATE new Client

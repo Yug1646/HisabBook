@@ -1,16 +1,15 @@
 import { Router } from "express";
-import { authMiddleware } from "../../middleware/auth";
 import { createClient, getClientById, getClients } from "./clients.controllers";
 
 const router = Router();
 
 // TODO: GET All client
-router.get("/", authMiddleware, getClients);
+router.get("/", getClients);
 
 // TODO: GET Client by id
-router.get("/:id", authMiddleware, getClientById);
+router.get("/:id", getClientById);
 
 // TODO: Creating a new client
-router.post("/", authMiddleware, createClient);
+router.post("/", createClient);
 
 export default router;

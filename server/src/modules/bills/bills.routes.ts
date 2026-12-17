@@ -3,13 +3,13 @@ import { createBill, deleteBill, updateBill } from "./bills.controllers";
 
 const router = Router();
 
-// TODO: To create a new Bill
+// TODO: Create a new bill (client found or created)
 router.post("/", createBill);
 
-// TODO: To update a bill
+// TODO: Update a bill by id
 router.patch("/:id", updateBill);
 
-// TODO: To delete a bill
+// TODO: Delete a bill by id
 router.delete("/:id", deleteBill);
 
 export default router;
