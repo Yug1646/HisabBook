@@ -1,4 +1,5 @@
+import z from "zod";
 
-export const createClientSchema = {
-
-};
+export const createClientSchema = z.object({
+  clientname: z.string().min(3).max(50),
+});

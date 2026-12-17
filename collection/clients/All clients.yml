@@ -1,0 +1,16 @@
+info:
+  name: All clients
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{base}}/client/"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

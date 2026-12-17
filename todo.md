@@ -20,18 +20,18 @@
 ## Clients module
 
 **schemas (`clients.schemas.ts`)**
-- [ ] `createClientSchema` — `{ clientname: string, trim, min 1, max 50 }`
+- [x] `createClientSchema` — `{ clientname: string, trim, min 1, max 50 }`
 
 **services (`clients.services.ts`)** — every function takes `userId` FIRST
-- [ ] `createClient(userId, clientname)` — duplicate check (unique userId+clientname → 409), insert
-- [ ] `getClients(userId, search?)` — user's clients **+ SUM(bills.amount)** per client, GROUP BY (dashboard)
-- [ ] `getClientById(userId, id)` — client + its bills (ledger page) — WHERE id AND userId (404 otherwise)
-- [ ] `findOrCreateClient(userId, clientname)` — lookup → return, else insert (used by add-bill)
+- [x] `createClient(userId, clientname)` — duplicate check (unique userId+clientname → 409), insert
+- [x] `getClients(userId, search?)` — user's clients **+ SUM(bills.amount)** per client, GROUP BY (dashboard)
+- [x] `getClientById(userId, id)` — client + its bills (ledger page) — WHERE id AND userId (404 otherwise)
+- [x] `findOrCreateClient(userId, clientname)` — lookup → return, else insert (used by add-bill)
 
 **controllers (`clients.controllers.ts`)**
-- [ ] `createClient` — parse → service → 201
-- [ ] `getClients` — read `req.query.search` → service → 200
-- [ ] `getClientById` — read `req.params.id` → service → 200 / 404
+- [x] `createClient` — parse → service → 201
+- [x] `getClients` — read `req.query.search` → service → 200
+- [x] `getClientById` — read `req.params.id` → service → 200 / 404
 
 **routes (`clients.routes.ts`)**
 - `POST /api/client` → `createClient`
